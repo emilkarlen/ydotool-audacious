@@ -6,7 +6,8 @@
   to ydotool, which then uses the adjusted value to map it to a key of a US keyboard.
  */
 
-static char layout_se__model_pc105[] = {
+// Adjusts those marked ADJUSTED
+static const char const kbd_layout_se__model_pc105[] = {
 	// 0x00 - 0x0f
 	0x00,
 	0x01,
@@ -52,8 +53,8 @@ static char layout_se__model_pc105[] = {
 	0x25, // '%'
 	0x26, // '&'
 	0x27, // '''
-	0x2a, // '(' FIX
-	0x28, // ')' FIX
+	0x2a, // '(' ADJUSTED
+	0x28, // ')' ADJUSTED
 	0x2a, // '*'
 	0x2b, // '+'
 	0x2c, // ','
@@ -72,7 +73,7 @@ static char layout_se__model_pc105[] = {
 	0x37, // '7'
 	0x38, // '8'
 	0x39, // '9'
-	0x3e, // ':' FIX
+	0x3e, // ':' ADJUSTED
 	0x3b, // ';'
 	0x3c, // '<'
 	0x3d, // '='
@@ -296,8 +297,13 @@ static char layout_se__model_pc105[] = {
 	0xff
 };
 
-void adjust_l_se_m_pc105(char *s)
+void adjust_to_kbd(char*s, const char const kbd_mapping[])
 {
   for (; *s != 0; ++s)
-    *s = layout_se__model_pc105[*s];
+    *s = kbd_mapping[*s];
+}
+
+void ydotool_adjust_l_se_m_pc105(char *s)
+{
+  adjust_to_kbd(s, kbd_layout_se__model_pc105);
 }

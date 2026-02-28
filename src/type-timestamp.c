@@ -1,14 +1,9 @@
-#include <unistd.h>
-#include <errno.h>
 #include <stdlib.h>
 #include <stdio.h>
 #include <string.h>
 
-#include "transl-keyboard.h"
+#include "ydotool-type.h"
 #include "audtool.h"
-
-static char* const ydotool_exe_name = "ydotool";
-static char* const ydotool_cmd_type = "type";
 
 #define BUFSIZE 128
 
@@ -54,20 +49,6 @@ void pos_to_str(char *buf, struct hms pos)
     sprintf(buf, "%02d:%02d", pos.m, pos.s);
 }
 
-void output_str(char *s)
-{
-  adjust_l_se_m_pc105(s);
-
-  char *const argv[] = {
-    ydotool_exe_name,
-    ydotool_cmd_type,
-    s,
-    (char*) NULL
-  };
-
-  execv(ydotool_exe_name, argv);
-}
-
 void do_it(int is_test, long time_shift_sec, struct pre_post_str pp)
 {
   char buf_ts[BUFSIZE];
@@ -84,7 +65,7 @@ void do_it(int is_test, long time_shift_sec, struct pre_post_str pp)
   if (is_test)
     puts(buf_all);
   else
-    output_str(buf_all);
+    ydotool_type_kbd__l_se_m_pc105(buf_all);
 }
 
 int main(int argc, char** argv)
